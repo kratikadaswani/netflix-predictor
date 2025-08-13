@@ -1,0 +1,32 @@
+<!-- movies/templates/movies/results.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Binge Predictor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Netflix&Chill</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Genres</th>
+                <th>Runtime (min)</th>
+                <th>Release Year</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+            <tr>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.genres }}</td>
+                <td>{{ movie.runtime }}</td>
+                <td>{{ movie.release_year }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

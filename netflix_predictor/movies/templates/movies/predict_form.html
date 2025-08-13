@@ -1,0 +1,112 @@
+{%load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>🎬 Netflix Binge Predictor 🎬</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css'%}">
+    <style>
+    
+    </style>
+</head>
+<body>
+  <header>
+        <div class="navbar" style="width: 100%; height: auto;">
+           
+            
+            <div class="title" style="color: #e50914; padding-left:20px;" >Netflix&Chill</div>
+            <div class="anc">
+                <a href="{%url 'home'%}">Home</a>
+                <a href="{% url 'predict' %}">Recommend</a>
+                <a href="{% url 'about' %}">About</a>
+                
+            </div>
+        </div>
+        </header>
+        <div style="padding: 0 50px;">
+    <h1 style="font-family: 'Edu NSW ACT Hand Pre', cursive;">Binge Predictor</h1>
+
+    <form method="get">
+        {{ form.as_p }}
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if movies %}
+    
+        <h2>Recommended Movies:</h2>
+        
+        <ul>
+        {% for movie in movies %}
+            <li>
+                <img src="{% if movie.poster != 'N/A' %}{{ movie.poster }}{% else %}/static/movies/default.png{% endif %}" alt="Poster">
+                <div>
+                    <strong>{{ movie.title }}</strong> ({{ movie.year }})<br>
+                    <strong>Runtime:</strong> {{ movie.runtime }}<br>
+                    IMDb Rating: {{movie.rating }}<br>
+                    <button class="view-btn" data-title="{{ movie.title }}" data-year="{{ movie.year }}" 
+              data-runtime="{{ movie.runtime }}" data-language="{{ movie.language }}" 
+              data-rating="{{ movie.rating }}" data-plot="{{ movie.plot|escapejs }}">
+        View
+      </button><br>
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No movies found.</p>
+    {% endif %}
+        <div id="movieModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p><strong>Year:</strong> <span id="modal-year"></span></p>
+    <p><strong>Runtime:</strong> <span id="modal-runtime"></span></p>
+    <p><strong>Language:</strong> <span id="modal-language"></span></p>
+    <p><strong>IMDb Rating:</strong> <span id="modal-rating"></span></p>
+    <!-- <p><strong>Actors:</strong> <span id="modal-actors"></span></p> -->
+    <span><strong>Plot:</strong></span>
+    <span id="modal-plot"></span>
+  </div>
+</div>
+</div>
+</body>
+<script>
+  // Get modal elements
+  const modal = document.getElementById('movieModal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalYear = document.getElementById('modal-year');
+  const modalRuntime = document.getElementById('modal-runtime');
+  const modalLanguage = document.getElementById('modal-language');
+  const modalRating = document.getElementById('modal-rating');
+  const modalPlot = document.getElementById('modal-plot');
+  // const modalactors = document.getElementById('modal-actors');
+  const closeBtn = modal.querySelector('.close');
+
+  // Open modal on button click
+  document.querySelectorAll('.view-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      modalTitle.textContent = button.dataset.title;
+      modalYear.textContent = button.dataset.year;
+      modalRuntime.textContent = button.dataset.runtime;
+      modalLanguage.textContent = button.dataset.language;
+      modalRating.textContent = button.dataset.rating;
+      modalPlot.textContent = button.dataset.plot;
+      
+      modal.style.display = 'block';
+    });
+  });
+
+  // Close modal when clicking on the close button
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  // Close modal when clicking outside the modal content
+  window.addEventListener('click', (event) => {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+</html> 

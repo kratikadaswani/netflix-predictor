@@ -1,0 +1,146 @@
+body {
+    background-color: #141414;
+    color: #fff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    /* padding: 20px; */
+}
+  .navbar {
+    overflow: hidden;
+    background: linear-gradient(#0000007d);
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0px;
+    width: 100%;
+}
+
+.anc a {
+    color: white;
+    text-align: center;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-size: 20px;
+    font-family: "Edu NSW ACT Hand Pre", cursive;
+}
+
+.navbar a:hover {
+    background-color: #575757;
+    border-radius: 4px;
+    color: #e50914;
+}
+
+.navbar .title {
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+h1, h2 {
+    color: #e50914;
+}
+
+form {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #1f1f1f;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+}
+
+input[type="submit"], button {
+    background-color: #e50914;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+input[type="submit"]:hover, button:hover {
+    background-color: #f40612;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #222;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+li img {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 20px;
+}
+
+li strong {
+    font-size: 20px;
+    color: #fff;
+}
+
+p {
+    font-size: 18px;
+    color: #ccc;
+}
+/* The Modal (background) */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%; /* Cover half the width */
+  max-height: 70vh; /* Limit height */
+  overflow-y: auto;
+  background-color: #ffffffd7;
+  color: #000;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Modal content */
+.modal-content {
+  position: relative;
+  color: #000;
+}
+.modal-content p{
+color: #000;
+}
+
+/* Close button */
+.close {
+  color: #e50914;
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover,
+.close:focus {
+  color: #000;
+}
